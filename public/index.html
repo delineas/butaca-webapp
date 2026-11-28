@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Butaca · Sala Ítaca</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">Butaca</span>
+    <span class="venue">Sala Ítaca</span>
+  </header>
+
+  <main id="app">
+    <section class="show" aria-labelledby="show-title">
+      <div class="poster" aria-hidden="true"></div>
+      <div class="show-info">
+        <h1 id="show-title">Cargando la función…</h1>
+        <p id="show-date"></p>
+      </div>
+    </section>
+
+    <section id="picker" class="picker" aria-labelledby="picker-title">
+      <h2 id="picker-title">Elige tus butacas</h2>
+
+      <ul class="legend" aria-label="Leyenda">
+        <li><span class="dot dot-free"></span>Libre</li>
+        <li><span class="dot dot-selected"></span>Tu selección</li>
+        <li><span class="dot dot-occupied"></span>Ocupada</li>
+        <li><span class="dot dot-accessible"></span>Accesible</li>
+      </ul>
+
+      <div id="load-error" class="load-error" role="alert" hidden>
+        <p>No hemos podido cargar la sala.</p>
+        <button type="button" id="retry">Reintentar</button>
+      </div>
+
+      <div class="hall">
+        <div class="stage">Escenario</div>
+        <div id="seat-map" class="seat-map" role="group" aria-label="Mapa de la sala"></div>
+      </div>
+    </section>
+
+    <aside id="summary" class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Tu reserva</h2>
+      <p id="timer" class="timer" hidden></p>
+      <p id="selection" class="selection">Aún no has elegido butacas.</p>
+      <dl class="totals">
+        <div><dt>Entradas</dt><dd id="subtotal">0,00 €</dd></div>
+        <div><dt>Gastos de gestión</dt><dd id="fees">0,00 €</dd></div>
+        <div class="total"><dt>Total</dt><dd id="total">0,00 €</dd></div>
+      </dl>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <button type="button" id="continue" class="primary" disabled>Continuar</button>
+    </aside>
+
+    <section id="checkout" class="checkout" hidden aria-labelledby="checkout-title">
+      <h2 id="checkout-title">Tus datos</h2>
+      <form id="checkout-form" novalidate>
+        <label for="name">Nombre</label>
+        <input id="name" name="name" autocomplete="name" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+        <p id="email-error" class="field-error" hidden>Escribe un email válido.</p>
+        <div class="actions">
+          <button type="button" id="back">Volver al mapa</button>
+          <button type="submit" class="primary">Confirmar reserva</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="done" class="done" hidden aria-labelledby="done-title" tabindex="-1">
+      <h2 id="done-title">Reserva confirmada</h2>
+      <p>Tu localizador es <strong id="code"></strong>.</p>
+      <p id="done-seats"></p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="alert" hidden></div>
+</body>
+</html>

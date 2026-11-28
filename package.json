@@ -1,0 +1,13 @@
+{
+  "name": "butaca",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reserva de butacas de la Sala Ítaca: el proyecto de prácticas de la guía «Verifica con Playwright»",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
