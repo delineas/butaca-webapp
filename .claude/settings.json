@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/tests/**)",
+      "Bash(npx playwright test *--update-snapshots*)",
+      "Bash(npx playwright test * -u*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/verificar.sh" }
+        ]
+      }
+    ]
+  }
+}

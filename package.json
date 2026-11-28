@@ -5,9 +5,17 @@
   "description": "Reserva de butacas de la Sala Ítaca: el proyecto de prácticas de la guía «Verifica con Playwright»",
   "type": "module",
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "test": "playwright test",
+    "matriz": "node scripts/matriz.mjs",
+    "sabotaje": "node scripts/sabotaje.mjs"
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^26.6.11"
   }
 }

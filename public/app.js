@@ -57,8 +57,9 @@ function findSingleGap() {
         if (!isFree(id)) continue;
         const left = segment[i - 1];
         const right = segment[i + 1];
-        const leftBlocked = left !== undefined && !isFree(left);
-        const rightBlocked = right !== undefined && !isFree(right);
+        // El borde de la sala y el pasillo cuentan como una butaca no libre.
+        const leftBlocked = left === undefined || !isFree(left);
+        const rightBlocked = right === undefined || !isFree(right);
         const causedBySelection = state.selected.has(left) || state.selected.has(right);
         if (leftBlocked && rightBlocked && causedBySelection) return row;
       }
@@ -215,7 +216,9 @@ function tick() {
   const timer = $('#timer');
   if (remaining <= 0) {
     stopHold();
+    state.selected.clear();
     showMap();
+    render();
     setMessage('Tu reserva ha caducado. Elige de nuevo tus butacas.', 'expired');
     return;
   }
