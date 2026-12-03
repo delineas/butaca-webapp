@@ -6,7 +6,7 @@
   --line: #e2dcd3;
   --free: #d9e7dc;
   --free-border: #4f7a5a;
-  --selected: #c4552d;
+  --selected: #bd502a;
   --selected-text: #ffffff;
   --occupied: #b9b3ab;
   --accessible: #2f6fb0;
@@ -209,9 +209,10 @@ main {
   }
   .show { flex-direction: column; align-items: stretch; }
   .poster { width: 100%; height: 200px; }
-  .picker { padding: 14px 8px; }
+  .picker { padding: 14px 6px; }
   .seat { width: 23px; height: 24px; font-size: 0.55rem; border-radius: 6px 6px 3px 3px; }
-  .row { gap: 3px; }
+  .row { gap: 2px; }
+  .row-label { width: 12px; }
   .aisle { width: 12px; }
   .summary {
     position: fixed;

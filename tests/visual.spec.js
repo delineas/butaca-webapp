@@ -36,8 +36,12 @@ test.describe('en el móvil', () => {
 
   test('no hay scroll horizontal y el final de la página se ve como siempre', { tag: ['@REQ-12', '@movil'] }, async ({ page }) => {
     await openHall(page);
-    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(scrollWidth).toBeLessThanOrEqual(390);
+    // Ni la página ni el mapa, dentro de su caja, se desplazan de lado.
+    const sideScroll = await page.evaluate(() => {
+      const extra = (el) => el.scrollWidth - el.clientWidth;
+      return { pagina: extra(document.documentElement), mapa: extra(document.querySelector('.hall')) };
+    });
+    expect(sideScroll).toEqual({ pagina: 0, mapa: 0 });
     // Sin fullPage: con una barra fija, la captura de la página entera la pinta a media altura.
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(page).toHaveScreenshot('movil-final.png');

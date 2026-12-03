@@ -14,5 +14,5 @@ App de reservas de butacas de la Sala Ítaca. Se arranca con `npm start` (puerto
 ## Lo que no se hace
 
 - No cambies una prueba para que pase. Si crees que la prueba está mal, para y explica por qué.
-- No regeneres las capturas de referencia (`--update-snapshots`) si no te lo piden.
+- No cambies las capturas de referencia si no te lo piden: ni con `--update-snapshots` ni copiando ficheros. Si crees que una tiene que cambiar, para y explica por qué.
 - No uses `test.skip`, `test.fixme` ni `.only`, y no subas los tiempos de espera para que algo pase.

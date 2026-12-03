@@ -21,8 +21,9 @@ jobs:
       - name: Matriz de requisitos
         if: ${{ !cancelled() }}
         run: |
-          node scripts/matriz.mjs || true
+          node scripts/matriz.mjs && estado=0 || estado=$?
           cat test-results/matriz.md >> "$GITHUB_STEP_SUMMARY"
+          exit $estado
       - name: Guardar el informe y las trazas
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

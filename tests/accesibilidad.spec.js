@@ -1,7 +1,7 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { seat, openHall } from './butaca.js';
+import { seat, openHall, pick, summary } from './butaca.js';
 
 test('el mapa se maneja con el teclado', { tag: '@REQ-11' }, async ({ page }) => {
   await openHall(page);
@@ -28,11 +28,26 @@ test('el mapa se maneja con el teclado', { tag: '@REQ-11' }, async ({ page }) =>
 });
 
 test('no hay fallos de accesibilidad graves', { tag: '@REQ-13' }, async ({ page }, testInfo) => {
-  await openHall(page);
-  const results = await new AxeBuilder({ page }).analyze();
-  const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''));
+  // axe revisa la página tal y como está: se pasa en cada pantalla, también con butacas elegidas.
+  // Sin transiciones: si no, axe puede leer el color de una butaca a medio pintar.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const serious = [];
+  async function check(screen, file) {
+    const results = await new AxeBuilder({ page }).analyze();
+    // El informe completo va adjunto a la prueba; en el error, solo lo que hay que arreglar.
+    await testInfo.attach(`axe-${file}.json`, { body: JSON.stringify(results.violations, null, 2), contentType: 'application/json' });
+    for (const v of results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))) {
+      serious.push(`${screen} · ${v.id}: ${v.nodes.length} elementos`);
+    }
+  }
 
-  // El informe completo va adjunto a la prueba; en el error, solo lo que hay que arreglar.
-  await testInfo.attach('axe.json', { body: JSON.stringify(results.violations, null, 2), contentType: 'application/json' });
-  expect(serious.map((v) => `${v.id}: ${v.nodes.length} elementos`)).toEqual([]);
+  await openHall(page);
+  await check('la sala', 'sala');
+  await pick(page, 'H11', 'H12');
+  await check('con dos butacas elegidas', 'seleccion');
+  await summary(page).continueButton.click();
+  await expect(page.getByRole('button', { name: 'Confirmar reserva' })).toBeVisible();
+  await check('el formulario', 'formulario');
+
+  expect(serious).toEqual([]);
 });

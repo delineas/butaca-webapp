@@ -2,6 +2,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
+  // Las capturas solo se crean o se cambian con --update-snapshots, y eso lo lanza una persona.
+  updateSnapshots: 'none',
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
